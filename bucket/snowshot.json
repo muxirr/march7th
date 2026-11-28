@@ -1,12 +1,12 @@
 {
-    "version": "1.6.6",
+    "version": "1.6.7",
     "homepage": "https://github.com/mg-chao/snow-apps",
     "license": "GPL-3.0-or-later",
     "description": "Snow Apps repository, providing source code for Snow Shot and Snow Image Viewer.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/mg-chao/snow-apps/releases/download/v1.6.6_snow-shot/snow-shot-1.6.6-windows-x64-portable.zip",
-            "hash": "85b464f7b50695cd8a3c178c1c2b7819f3c43480d4f793f44522da15c454380c"
+            "url": "https://github.com/mg-chao/snow-apps/releases/download/v1.6.7_snow-shot/snow-shot-1.6.7-windows-x64-portable.zip",
+            "hash": "1e7dad2fc576b758332052ca83a20ef82f18c0fde9df3f47ceff8fa56e0f4c14"
         }
     },
     "shortcuts": [
