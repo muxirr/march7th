@@ -1,5 +1,5 @@
 {
-    "version": "3.49.1.410",
+    "version": "3.49.3.407",
     "description": "Tencent Meeting provides one-stop audio and video conferencing solutions.",
     "homepage": "https://meeting.tencent.com/",
     "license": {
@@ -7,8 +7,8 @@
         "url": "https://meeting.tencent.com/declare.html"
     },
     "notes": "We persist your Tencent Meeting data, they are still storaged in \"$env:scoop\\presist\\wemeet\\data\".",
-    "url": "https://updatecdn.meeting.qq.com/cos/b23c1f5388a251ca939d93afe30bf946/TencentMeeting_0300000000_3.49.1.410_x86_64.publish.officialwebsite.exe#/dl.7z",
-    "hash": "651742b45ae2baf9ec570e1c9991738b396b041d6c90fa53532ea1913dee554a",
+    "url": "https://updatecdn.meeting.qq.com/cos/54c9b40e6f96de55a1773574d6e8804b/TencentMeeting_0300000000_3.49.3.407_x86_64.publish.officialwebsite.exe#/dl.7z",
+    "hash": "226e4eaa42bcf2114d281b389bd689f4e3f8d1435c186849b4b1c46b483c9301",
     "post_install": [
         "Rename-Item \"$dir\\`$_22_\" \"$dir\\$version\"",
         "Remove-Item \"$dir\\$*\" -Recurse -Force -ErrorAction SilentlyContinue",
