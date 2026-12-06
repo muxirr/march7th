@@ -1,0 +1,26 @@
+{
+    "version": "0.3.4",
+    "description": "集成鹰角家游戏的启动器 | Launcher for Hypergryph games",
+    "homepage": "https://github.com/lTinchl/Xel-Launcher/",
+    "license": "Apache License",
+    "url": "https://github.com/lTinchl/Xel-Launcher/releases/download/v0.3.4/XelLauncher.v0.3.4-Portable.zip",
+    "hash": "cffd6dbdf6467dc3e2e537e2c99788561b43f90bdeeb2245908e486c1829cb22",
+    "bin": "XelLauncher.exe",
+    "shortcuts": [
+        [
+            "XelLauncher.exe",
+            "XelLauncher"
+        ]
+    ],
+    "persist": [
+        "load",
+        "logs"
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/lTinchl/Xel-Launcher/releases",
+        "regex": "v([\\d.]+)-Portable.zip"
+    },
+    "autoupdate": {
+        "url": "https://github.com/lTinchl/Xel-Launcher/releases/download/v$version/XelLauncher.v$version-Portable.zip"
+    }
+}
