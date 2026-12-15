@@ -8,7 +8,10 @@
     },
     "url": "http://wppkg.baidupcs.com/issue/netdisk/yunguanjia/BaiduNetdisk_8.11.2.101.exe#/dl.7z",
     "hash": "a887e6df70f79a17a8afaa66775d6f9e4b7ddd09c5fd99bb70900a5c075f1b68",
-    "pre_install": "Remove-Item -R -Path \"$dir\\`$TEMP\",\"$dir\\`$PLUGINSDIR\"",
+    "pre_install": [
+        "if (Test-Path \"$dir\\`$PLUGINSDIR\") { Remove-Item -Recurse -Force \"$dir\\`$PLUGINSDIR\" }",
+        "if (Test-Path \"$dir\\`$TEMP\") { Remove-Item -Recurse -Force \"$dir\\`$TEMP\" }"
+    ],
     "shortcuts": [
         [
             "BaiduNetdisk.exe",
