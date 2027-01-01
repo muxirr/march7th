@@ -1,0 +1,60 @@
+{
+    "version": "0.15.2",
+    "description": "A fast, beautiful file explorer for Windows that never makes you wait. Built with Rust and GPUI.",
+    "homepage": "https://arke.page/",
+    "license": {
+        "identifier": "AGPL-3.0 license",
+        "url": "https://github.com/Koimsurai/Arke#AGPL-3.0-1-ov-file"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.15.2/arke-0.15.2.exe#/Arke.exe",
+            "hash": "76e37c4e9deba407470cc51fe8dad23609e622340f9c1f2379cfb150fdb2aa03"
+        },
+        "arm64": {
+            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.15.2/arke-0.15.2-arm64.exe#/Arke.exe",
+            "hash": "577bd34571bd21c3ddc859735e8c3a189f9e92cfbe694412ec66d9d012580a91"
+        }
+    },
+    "installer": {
+        "script": [
+            "# handle runtime cache",
+            "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name march7th) scripts/AppsUtils.psm1)",
+            "Mount-ExternalRuntimeData -Source \"$persist_dir\\appdata\" -Target \"$env:LOCALAPPDATA\\Arke\"",
+            "Mount-ExternalRuntimeData -Source \"$persist_dir\\userdata\" -Target \"$env:APPDATA\\Arke\"",
+            "Remove-Module -Name AppsUtils"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name march7th) scripts/AppsUtils.psm1)",
+            "Dismount-ExternalRuntimeData -Target \"$env:LOCALAPPDATA\\Arke\"",
+            "Dismount-ExternalRuntimeData -Target \"$env:APPDATA\\Arke\"",
+            "Remove-Module -Name AppsUtils"
+        ]
+    },
+    "shortcuts": [
+        [
+            "Arke.exe",
+            "Arke"
+        ]
+    ],
+    "checkver": {
+        "github": "https://api.github.com/repos/Koimsurai/Arke/releases/latest",
+        "jp": "$.tag_name",
+        "regex": "v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe#/Arke.exe"
+            },
+            "arm64": {
+                "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version-arm64.exe#/Arke.exe"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/$basename.sha256"
+        }
+    }
+}

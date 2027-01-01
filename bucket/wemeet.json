@@ -11,36 +11,26 @@
     "hash": "9bb9a0a5e2a0241d3f9997e9298759cb04fe44aab577e51929d34f7134cf91dd",
     "post_install": [
         "Rename-Item \"$dir\\`$_22_\" \"$dir\\$version\"",
-        "Remove-Item \"$dir\\$*\" -Recurse -Force -ErrorAction SilentlyContinue",
-        "Remove-Item \"$dir\\wemeetapp_new.exe\" -Force -ErrorAction SilentlyContinue",
-        "if (-NOT (Test-Path \"$persist_dir\\data\\WeMeet\")) {",
-        "    New-Item -ItemType Directory -Path \"$persist_dir\\data\\WeMeet\" -Force | Out-Null",
-        "}",
-        "if (-NOT (Test-Path \"$env:APPDATA\\Tencent\\WeMeet\")) {",
-        "    New-Item -ItemType Junction -Path \"$env:APPDATA\\Tencent\\WeMeet\" -Target \"$persist_dir\\data\\WeMeet\" | Out-Null",
-        "} else {",
-        "    $existing = Get-Item \"$env:APPDATA\\Tencent\\WeMeet\" -Force",
-        "    if (-NOT ($existing.Attributes -band [IO.FileAttributes]::ReparsePoint)) {",
-        "        Copy-Item \"$env:APPDATA\\Tencent\\WeMeet\\*\" \"$persist_dir\\data\\WeMeet\" -Recurse -Force -ErrorAction SilentlyContinue",
-        "        Remove-Item \"$env:APPDATA\\Tencent\\WeMeet\" -Recurse -Force -ErrorAction SilentlyContinue",
-        "        New-Item -ItemType Junction -Path \"$env:APPDATA\\Tencent\\WeMeet\" -Target \"$persist_dir\\data\\WeMeet\" | Out-Null",
-        "    }",
-        "}"
+        "Remove-Item \"$dir\\$*\" -Recurse -Force -ErrorAction SilentlyContinue"
     ],
-    "post_uninstall": [
-        "if(Test-Path \"$env:APPDATA\\Tencent\\WeMeet\") {",
-        "    Remove-Item \"$env:APPDATA\\Tencent\\WeMeet\" -Force",
-        "}"
-    ],
-    "bin": [
-        [
-            "wemeetapp.exe",
-            "wemeet"
+    "installer": {
+        "script": [
+            "# handle runtime cache",
+            "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name march7th) scripts/AppsUtils.psm1)",
+            "Mount-ExternalRuntimeData -Source \"$persist_dir\\data\\WeMeet\" -Target \"$env:APPDATA\\Tencent\\WeMeet\"",
+            "Remove-Module -Name AppsUtils"
         ]
-    ],
+    },
+    "uninstaller": {
+        "script": [
+            "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name march7th) scripts/AppsUtils.psm1)",
+            "Dismount-ExternalRuntimeData -Target \"$env:APPDATA\\Tencent\\WeMeet\"",
+            "Remove-Module -Name AppsUtils"
+        ]
+    },
     "shortcuts": [
         [
-            "wemeetapp.exe",
+            "WeMeetApp.exe",
             "腾讯会议"
         ]
     ],
